@@ -45,7 +45,7 @@
 
 </div>
 
-- 📄 Know about my experiences <a href="https://github.com/avinasx/avinasx/blob/master/docs/resume.pdf" target="blank">RESUME</a>
+- 📄 Know about my experiences <a href="https://avinasx.github.io/doc/Avinash_resume.pdf" target="blank">RESUME</a>
 <br/>
 <h3 align="center" > <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="30" height="30" style="margin-right: 10px;">Connect with me 🤝 </h3>
 
