@@ -137,7 +137,7 @@ def mono(x, y, text, fill, cw, size, extra=""):
 
 
 def render(s: dict, t: dict) -> str:
-    W, H = 900, 360
+    W, H = 900, 340
     size, cw, lh = 14, 8.4, 23
     parts = []
 
@@ -165,7 +165,6 @@ def render(s: dict, t: dict) -> str:
          ("  \u2502  ", t["muted"]), ("Reviews", t["key"]), (": ", t["fg"]), (f"{s['reviews']:,}", t["fg"]),
          ("  \u2502  ", t["muted"]), ("Issues", t["key"]), (": ", t["fg"]), (f"{s['issues']:,}", t["fg"])],
         [("Contributions", t["key"]), (": ", t["fg"]), (f"{s['contribs']:,}", t["ok"]), ("  (last 12 months)", t["muted"])],
-        [("Languages", t["key"]), (": ", t["fg"]), (", ".join(n for n, _, _ in s["langs"][:4]), t["fg"])],
     ]
     for r, segs in enumerate(rows):
         x = ix
