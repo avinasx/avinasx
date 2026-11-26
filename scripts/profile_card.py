@@ -137,7 +137,7 @@ def mono(x, y, text, fill, cw, size, extra=""):
 
 
 def render(s: dict, t: dict) -> str:
-    W, H = 900, 380
+    W, H = 900, 360
     size, cw, lh = 14, 8.4, 23
     parts = []
 
@@ -155,7 +155,6 @@ def render(s: dict, t: dict) -> str:
     rows = [
         [(s["login"], t["c2"]), ("@", t["fg"]), ("github", t["c2"])],
         [("-" * len(head), t["muted"])],
-        [("Name", t["key"]), (": ", t["fg"]), (s["name"], t["fg"])],
         [("Uptime", t["key"]), (": ", t["fg"]), (s["uptime"], t["fg"]), ("  (on GitHub)", t["muted"])],
         [("Repos", t["key"]), (": ", t["fg"]), (f"{s['repos']:,} public", t["fg"]),
          ("  \u2502  ", t["muted"]), ("Stars", t["key"]), (": ", t["fg"]), (f"{s['stars']:,}", t["fg"]),

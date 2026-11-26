@@ -47,14 +47,10 @@ SESSION = [
     ("cmd", "cat ~/about.yaml"),
     ("out", [
         [("name:      ", "red"), ("Avinash Kumar Shudhanshu", "green")],
-        [("aka:       ", "red"), ("bareMetal", "green"), ("          # stack overflow / unix.se", "muted")],
-        [("role:      ", "red"), ("Gen-AI Engineer / Architect", "green")],
-        [("stack:     ", "red"), ("[", "fg"), ("python, typescript, go, node, aws, k8s", "yellow"), ("]", "fg")],
         [("interests: ", "red"), ("[", "fg"), ("llms, backend-systems, cloud, robotics", "yellow"), ("]", "fg")],
-        [("open_to:   ", "red"), ("collaborate", "purple"), (": ", "fg"), ("true", "blue")],
     ]),
     ("cmd", "./ping --collaborate"),
-    ("out", [[("\u2714 ", "green"), ("connection established \u2014 say hi on LinkedIn!", "fg")]]),
+    ("out", [[("\u2714 ", "green"), ("connection established \u2014 links below \u2193", "fg")]]),
     ("cmd", "clear"),
 ]
 
@@ -414,9 +410,11 @@ def build_terminal(t: dict) -> str:
     cx = [f(padx + c * cw) for _, c, _ in events]
     cy = [f(y_of(r) - size * 0.85) for _, _, r in events]
     times = [e[0] for e in events]
+    # SMIL discrete keyTimes must start at 0, otherwise the animation is ignored
+    cx, cy, times = [cx[0]] + cx, [cy[0]] + cy, [0.0] + times
     cursor = (
         f'<rect x="{cx[0]}" y="{cy[0]}" width="{cw}" height="{f(size * 1.2)}" fill="{t["fg"]}" opacity="0" class="blink">'
-        f'{discrete("opacity", [0, 0.85], [0, times[0]], T)}'
+        f'{discrete("opacity", [0, 0.85], [0, times[1]], T)}'
         f'{discrete("x", cx, times, T)}{discrete("y", cy, times, T)}</rect>'
     )
 
