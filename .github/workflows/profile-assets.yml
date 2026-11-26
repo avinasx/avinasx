@@ -1,0 +1,57 @@
+name: profile-assets
+
+# Renders the data-driven parts of the profile README:
+#   - neofetch-style stats card  (scripts/profile_card.py, built-in GITHUB_TOKEN)
+#   - contribution snake          (Platane/snk)
+# and force-pushes them to the orphan `output` branch. Nothing is ever
+# committed to master, so the main history stays clean.
+
+on:
+  schedule:
+    - cron: "23 */12 * * *" # twice a day
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - scripts/profile_card.py
+      - .github/workflows/profile-assets.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render stats card
+        run: python scripts/profile_card.py --user "${{ github.repository_owner }}" --out dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#8250df&color_dots=#ebedf0,#c6e4ff,#79c0ff,#388bfd,#1f6feb
+            dist/snake-dark.svg?palette=github-dark&color_snake=#a371f7&color_dots=#161b22,#0c2d6b,#1158c7,#388bfd,#79c0ff
+
+      - name: Publish to `output` branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "chore: render profile assets"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
