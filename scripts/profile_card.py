@@ -22,6 +22,10 @@ from html import escape
 SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
 
+# language bar: top N languages by bytes + these, always (when present in public repos)
+TOP_LANGS = 6
+PINNED_LANGS = ["Go", "Rust"]
+
 THEMES = {
     "dark": dict(bg0="#0d1117", bg1="#161b22", border="#30363d", fg="#e6edf3", muted="#8b949e",
                  c1="#a371f7", c2="#58a6ff", c3="#39d0d8", key="#ff7b72", ok="#3fb950"),
@@ -39,7 +43,7 @@ query($login: String!) {
       totalCount
       nodes {
         stargazerCount forkCount
-        languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
+        languages(first: 25, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
       }
@@ -115,7 +119,12 @@ def summarise(u: dict) -> dict:
             n = e["node"]["name"]
             langs.setdefault(n, [0, e["node"]["color"] or "#8b949e"])[0] += e["size"]
     total = sum(v[0] for v in langs.values()) or 1
-    top = sorted(langs.items(), key=lambda kv: -kv[1][0])[:6]
+    top = sorted(langs.items(), key=lambda kv: -kv[1][0])[:TOP_LANGS]
+    # pinned languages are always shown (with their real share), even if outside the top N
+    for name in PINNED_LANGS:
+        if name in langs and all(name != n for n, _ in top):
+            top.append((name, langs[name]))
+    top.sort(key=lambda kv: -kv[1][0])
     cc = u["contributionsCollection"]
     return dict(
         login=u["login"], name=u.get("name") or u["login"], uptime=uptime(u["createdAt"]),
